@@ -1,0 +1,19 @@
+{
+  "name": "Q-Conecta — Descubre el Chocó, conecta con su esencia",
+  "short_name": "Q-Conecta",
+  "description": "Plataforma de información y conectividad turística de Quibdó y sus alrededores, Chocó, Colombia. Descubre destinos, cultura, naturaleza y rutas.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#164B35",
+  "background_color": "#F8F7F1",
+  "categories": ["travel", "tourism", "navigation"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
