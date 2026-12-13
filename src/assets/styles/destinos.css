@@ -1,0 +1,832 @@
+/* =====================================================================
+   Destinos — banner, search bar, chips, cards. Institutional tokens
+   from variables.css. Also: "destino seleccionado" panel on the map.
+   ===================================================================== */
+
+.dz-page {
+  --dz-paper: #f8f7f1;
+  --dz-line: rgb(0 75 53 / 0.12);
+  --dz-shadow: 0 1px 2px rgb(0 40 28 / 0.05), 0 10px 28px rgb(0 40 28 / 0.08);
+  --dz-shadow-hover: 0 2px 4px rgb(0 40 28 / 0.06), 0 18px 40px rgb(0 40 28 / 0.14);
+  background: var(--dz-paper);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+/* ---------- Banner ---------- */
+.dz-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(330px, 40vw, 440px);
+  padding: calc(var(--header-h, 84px) + 1.5rem) 0 clamp(4.5rem, 8vw, 6.5rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--qc-inst-green-deep);
+  color: #fff;
+}
+.dz-hero__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 45%;
+}
+.dz-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(0 56 39 / 0.96) 0%, rgb(0 75 53 / 0.86) 34%, rgb(0 75 53 / 0.35) 68%, rgb(0 75 53 / 0.12) 100%),
+    linear-gradient(180deg, rgb(0 40 28 / 0.55) 0%, transparent 34%);
+}
+.dz-hero__content {
+  position: relative;
+}
+.dz-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.92);
+}
+.dz-hero__eyebrow::after {
+  content: '';
+  width: 3.5rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--qc-inst-yellow);
+}
+.dz-hero__title {
+  max-width: 14ch;
+  margin: 0 0 0.85rem;
+  font-family: var(--qc-font-display);
+  font-size: clamp(2.4rem, 5.2vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-wrap: balance;
+}
+.dz-hero__text {
+  max-width: 34rem;
+  margin: 0;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.9);
+}
+.dz-hero__wave {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(42px, 6vw, 90px);
+}
+.dz-hero__wave-gold {
+  fill: var(--qc-inst-yellow);
+}
+.dz-hero__wave-paper {
+  fill: var(--dz-paper);
+}
+
+/* ---------- Main column ---------- */
+.dz-main {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(-3.6rem, -4.5vw, -2.25rem);
+}
+
+/* ---------- Search bar ---------- */
+.dz-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr) minmax(16rem, 1fr) auto;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--dz-line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgb(0 40 28 / 0.12);
+}
+.dz-search__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--dz-line);
+  border-radius: 999px;
+  background: #fff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.dz-search__field:hover {
+  border-color: rgb(0 75 53 / 0.3);
+}
+.dz-search__field:focus-within {
+  border-color: var(--qc-inst-green);
+  box-shadow: 0 0 0 3px rgb(46 125 50 / 0.2);
+}
+.dz-search__icon {
+  position: absolute;
+  left: 1.05rem;
+  color: var(--qc-inst-green);
+  pointer-events: none;
+}
+.dz-search__chevron {
+  position: absolute;
+  right: 1rem;
+  color: var(--qc-muted);
+  pointer-events: none;
+}
+.dz-search__field input,
+.dz-search__field select {
+  width: 100%;
+  min-width: 0;
+  height: 3.1rem;
+  padding: 0 1rem 0 2.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.97rem;
+  color: var(--qc-text);
+  outline: none;
+}
+.dz-search__field input::placeholder {
+  color: #6b7a74;
+}
+.dz-search__field input::-webkit-search-cancel-button {
+  display: none;
+}
+.dz-search__field--text input {
+  padding-right: 2.75rem;
+}
+.dz-search__field select {
+  padding-right: 2.6rem;
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.dz-search__clear {
+  position: absolute;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 75 53 / 0.07);
+  color: var(--qc-inst-green-deep);
+}
+.dz-search__clear:hover {
+  background: rgb(0 75 53 / 0.14);
+}
+.dz-search__clear:focus-visible {
+  outline: 2px solid var(--qc-inst-green-natural);
+  outline-offset: 2px;
+}
+.dz-search__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.1rem;
+  padding: 0 1.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--qc-inst-green-deep);
+  box-shadow: 0 8px 20px rgb(0 75 53 / 0.25);
+  font-weight: 700;
+  color: #fff;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.dz-search__submit:hover {
+  background: var(--qc-inst-green);
+}
+.dz-search__submit:hover svg {
+  transform: translateX(2px);
+}
+.dz-search__submit svg {
+  transition: transform 0.2s ease;
+}
+.dz-search__submit:focus-visible {
+  outline: 3px solid var(--qc-inst-yellow);
+  outline-offset: 2px;
+}
+
+/* ---------- Chips + count + sort ---------- */
+.dz-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin: 1.75rem 0 1.5rem;
+}
+.dz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.dz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border: 1px solid rgb(0 75 53 / 0.22);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 600;
+  color: var(--qc-inst-green-deep);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.dz-chip svg {
+  color: var(--qc-inst-green-natural);
+  transition: color 0.2s ease;
+}
+.dz-chip:hover {
+  border-color: var(--qc-inst-green);
+  box-shadow: 0 4px 12px rgb(0 75 53 / 0.1);
+}
+.dz-chip.is-active {
+  border-color: var(--qc-inst-green-deep);
+  background: var(--qc-inst-green-deep);
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(0 75 53 / 0.22);
+}
+.dz-chip.is-active svg {
+  color: var(--qc-inst-yellow);
+}
+.dz-chip:focus-visible,
+.dz-sort:focus-within {
+  outline: 3px solid var(--qc-inst-green-natural);
+  outline-offset: 2px;
+}
+.dz-toolbar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.dz-count {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--qc-muted);
+}
+.dz-count strong {
+  color: var(--qc-inst-green-deep);
+}
+.dz-sort {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border: 1px solid rgb(0 75 53 / 0.18);
+  border-radius: 999px;
+  background: #fff;
+}
+.dz-sort__icon {
+  position: absolute;
+  left: 0.95rem;
+  color: var(--qc-inst-green);
+  pointer-events: none;
+}
+.dz-sort__chevron {
+  position: absolute;
+  right: 0.85rem;
+  color: var(--qc-muted);
+  pointer-events: none;
+}
+.dz-sort select {
+  height: 2.75rem;
+  padding: 0 2.3rem 0 2.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.93rem;
+  color: var(--qc-text);
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+
+/* ---------- Grid ---------- */
+.dz-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dz-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+/* ---------- Card ---------- */
+.dz-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--dz-line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--dz-shadow);
+  animation: dzCardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.dz-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(0 75 53 / 0.2);
+  box-shadow: var(--dz-shadow-hover);
+}
+.dz-card:has(.dz-card__open:focus-visible) {
+  outline: 3px solid var(--qc-inst-green-natural);
+  outline-offset: 3px;
+}
+.dz-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e9e4d8;
+}
+.dz-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dz-card:hover .dz-card__media img {
+  transform: scale(1.05);
+}
+.dz-card__media .destino-placeholder {
+  width: 100%;
+  height: 100%;
+}
+.dz-card__place {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--qc-inst-green-deep);
+}
+.dz-card__place svg {
+  flex: none;
+  color: var(--qc-inst-green);
+}
+.dz-card__credit {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.55);
+  font-size: 0.68rem;
+  color: #fff;
+}
+.dz-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem 1.15rem 1.15rem;
+}
+.dz-card__title {
+  margin: 0 0 0.45rem;
+  padding-left: 0.7rem;
+  border-left: 4px solid var(--qc-inst-yellow);
+  font-family: var(--qc-font-sans);
+  font-size: 1.08rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.dz-card__open {
+  display: -webkit-box;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--qc-inst-green-deep);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.dz-card__open::after {
+  /* stretched: the whole card opens the detail overlay */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.dz-card__open:focus-visible {
+  outline: none;
+}
+.dz-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.dz-card__cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--qc-muted);
+}
+.dz-card__cat svg {
+  color: var(--qc-inst-green-natural);
+}
+.dz-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.dz-status::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentcolor;
+}
+.dz-status--exacta {
+  background: rgb(46 125 50 / 0.12);
+  color: #1f5f24;
+}
+.dz-status--aproximada {
+  background: rgb(242 197 0 / 0.22);
+  color: #5c4a00;
+}
+.dz-status--sin-ubicacion {
+  background: #efede6;
+  color: #55625d;
+}
+.dz-card__text {
+  display: -webkit-box;
+  margin: 0 3.25rem 0 0;
+  overflow: hidden;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #3f4f49;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.dz-card__go {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1.5px solid var(--qc-inst-green);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--qc-inst-green-deep);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.dz-card__go:hover,
+.dz-card__go:focus-visible {
+  border-color: var(--qc-inst-green-deep);
+  background: var(--qc-inst-green-deep);
+  color: var(--qc-inst-yellow);
+  transform: translateX(2px);
+}
+.dz-card__go:focus-visible {
+  outline: 3px solid var(--qc-inst-yellow);
+  outline-offset: 2px;
+}
+
+/* ---------- Empty state ---------- */
+.dz-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  padding: clamp(2rem, 5vw, 3rem) 1.5rem;
+  border: 1px dashed rgb(0 75 53 / 0.25);
+  border-radius: 24px;
+  background: #fff;
+  text-align: center;
+}
+.dz-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: rgb(242 197 0 / 0.2);
+  color: var(--qc-inst-green-deep);
+}
+.dz-empty__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--qc-font-display);
+  font-size: 1.5rem;
+  color: var(--qc-inst-green-deep);
+}
+.dz-empty__text {
+  margin: 0 0 1.25rem;
+  line-height: 1.55;
+  color: var(--qc-muted);
+}
+.dz-empty__btn {
+  min-height: 2.9rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--qc-inst-green-deep);
+  font-weight: 700;
+  color: #fff;
+}
+.dz-empty__btn:hover {
+  background: var(--qc-inst-green);
+}
+.dz-empty__btn:focus-visible {
+  outline: 3px solid var(--qc-inst-yellow);
+  outline-offset: 2px;
+}
+
+.dz-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 2.25rem 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--qc-muted);
+}
+
+@keyframes dzCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .dz-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dz-search {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .dz-search__field--text {
+    grid-column: 1 / -1;
+  }
+  .dz-search__field select {
+    padding-left: 2.65rem;
+    padding-right: 2.25rem;
+  }
+  .dz-search__icon {
+    left: 0.9rem;
+  }
+  .dz-search__chevron {
+    right: 0.8rem;
+  }
+  .dz-search__submit {
+    padding: 0 1.4rem;
+  }
+}
+@media (max-width: 899px) {
+  .dz-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  .dz-toolbar {
+    flex-direction: column;
+    flex-wrap: nowrap; /* a wrapping column line would take the chips' full width */
+    align-items: stretch;
+  }
+  .dz-chips {
+    min-width: 0;
+  }
+  .dz-toolbar__meta {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 575px) {
+  .dz-hero {
+    min-height: 300px;
+  }
+  .dz-hero__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+  .dz-hero__eyebrow::after {
+    display: none;
+  }
+  .dz-hero__shade {
+    background:
+      linear-gradient(90deg, rgb(0 56 39 / 0.92) 0%, rgb(0 75 53 / 0.72) 100%),
+      linear-gradient(180deg, rgb(0 40 28 / 0.5) 0%, transparent 40%);
+  }
+  .dz-search {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    padding: 0.65rem;
+    border-radius: 20px;
+  }
+  .dz-grid {
+    grid-template-columns: 1fr;
+  }
+  /* chips scroll horizontally instead of wrapping into many rows */
+  .dz-chips {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--bs-gutter-x, 1.5rem) * -0.5);
+    padding: 0.2rem calc(var(--bs-gutter-x, 1.5rem) * 0.5) 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dz-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .dz-chip {
+    flex: none;
+  }
+  .dz-note {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz-card {
+    animation: none;
+  }
+  .dz-card:hover,
+  .dz-card:hover .dz-card__media img,
+  .dz-card__go:hover {
+    transform: none;
+  }
+}
+
+/* =====================================================================
+   Map page: "destino seleccionado" panel (deep link from Destinos)
+   ===================================================================== */
+.qc-selected {
+  /* stays visible while the side list scrolls to the selected card */
+  position: sticky;
+  top: 0.5rem;
+  z-index: 3;
+  margin: 0.5rem;
+  padding: 0.85rem 0.95rem 0.95rem;
+  border: 1px solid rgb(0 75 53 / 0.18);
+  border-left: 4px solid var(--qc-inst-yellow);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgb(0 40 28 / 0.08);
+}
+.qc-selected__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.qc-selected__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--qc-inst-green);
+}
+.qc-selected__close {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 75 53 / 0.06);
+  color: var(--qc-inst-green-deep);
+}
+.qc-selected__close:hover {
+  background: rgb(0 75 53 / 0.12);
+}
+.qc-selected__name {
+  margin: 0.25rem 0 0.2rem;
+  font-family: var(--qc-font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--qc-inst-green-deep);
+}
+.qc-selected__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.86rem;
+  color: var(--qc-muted);
+}
+.qc-selected__note {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0 0 0.7rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  background: rgb(242 197 0 / 0.16);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #4d3f00;
+}
+.qc-selected__note svg {
+  flex: none;
+  margin-top: 0.1rem;
+}
+.qc-selected__open {
+  min-height: 2.4rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--qc-inst-green-deep);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fff;
+}
+.qc-selected__open:hover {
+  background: var(--qc-inst-green);
+}
+.qc-selected__close:focus-visible,
+.qc-selected__open:focus-visible {
+  outline: 3px solid var(--qc-inst-green-natural);
+  outline-offset: 2px;
+}
+
+/* Paginación del listado (páginas que entrega el backend). */
+.dz-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin: 2rem 0 0;
+  font-weight: 600;
+  color: var(--qc-text);
+}
+.dz-pager .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.dz-pager .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

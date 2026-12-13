@@ -1,0 +1,52 @@
+/* Q-Conecta design tokens. Palette per project brief; used with moderation. */
+:root {
+  /* Brand palette */
+  --qc-forest: #164b35; /* Verde bosque */
+  --qc-deep-green: #0e352b; /* Verde profundo */
+  --qc-natural-green: #6b986c; /* Verde natural */
+  --qc-river-blue: #397f91; /* Azul río */
+  --qc-river-blue-deep: #2e6b7c; /* Azul río oscuro (texto, accesible) */
+  --qc-warm-white: #f8f7f1; /* Blanco cálido */
+  --qc-soft-sand: #e9e4d8; /* Arena suave */
+  --qc-gold: #d5a83f; /* Dorado natural */
+  --qc-text: #18352f; /* Texto principal */
+
+  /* Institutional palette for the redesigned screens (home + auth) */
+  --qc-inst-green-deep: #004b35;
+  --qc-inst-green: #006341;
+  --qc-inst-green-natural: #2e7d32;
+  --qc-inst-yellow: #f2c500;
+
+  /* Derived neutrals (no new brand hues) */
+  --qc-surface: var(--qc-warm-white);
+  --qc-surface-alt: var(--qc-soft-sand);
+  --qc-on-dark: #f4f1e8;
+  --qc-muted: #4a5c56;
+  --qc-border: rgb(24 53 47 / 0.12);
+  --qc-shadow-soft: 0 6px 24px rgb(14 53 43 / 0.07);
+  --qc-shadow-card: 0 2px 10px rgb(14 53 43 / 0.05);
+
+  /* Typography: modern sans everywhere + script ONLY for sustainable phrase.
+     Local @fontsource packages (offline); no generic serif. */
+  --qc-font-sans:
+    'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --qc-font-display: 'Fraunces Variable', 'Fraunces', var(--qc-font-sans);
+  --qc-font-script: 'Caveat', 'Segoe Script', cursive;
+
+  /* Rhythm */
+  --qc-radius: 14px;
+  --qc-radius-sm: 10px;
+  --qc-header-height: 72px;
+  --qc-container-pad: clamp(1rem, 4vw, 2rem);
+
+  /* Bootstrap alignment */
+  --bs-body-font-family: var(--qc-font-sans);
+  --bs-body-color: var(--qc-text);
+  --bs-body-bg: var(--qc-surface);
+  --bs-primary: var(--qc-forest);
+  --bs-link-color: var(--qc-forest);
+  --bs-link-hover-color: var(--qc-deep-green);
+  --bs-focus-ring-color: rgb(213 168 63 / 0.45);
+  --bs-border-radius: var(--qc-radius-sm);
+}

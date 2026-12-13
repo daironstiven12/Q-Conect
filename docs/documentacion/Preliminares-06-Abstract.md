@@ -1,0 +1,5 @@
+# ABSTRACT
+
+Q-Conecta is a web progressive application and frontend mock for tourism information and connectivity in Quibdó and Chocó. We model destinations as nodes and references as directed or undirected edges, allowing transport alternatives on each direction. Data are simulated; information taken from a 2011 guide remains unverified. Unknown values are not invented and are not treated as zero. The local analysis implements breadth-first search, Dijkstra, route alternatives, simple cycles, connectivity, components, degrees and Eulerian trail/circuit conditions, preserving direction. We present the architecture, data model, implemented modules, accessible responsive design, authentication mock, role permissions, administrative panels, map, PWA and verification. Executed checks are typechecking, linting, production build and selected browser checks; automated testing, Lighthouse, real users, data verification and backend integration are not claimed. **No invented results.**
+
+**Keywords:** Q-Conecta; tourism; graph theory; BFS; Dijkstra; Euler; PWA; React; accessibility; Quibdó.
