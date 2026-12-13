@@ -239,3 +239,4 @@ Fases/prompts en `docs/PROMPTS_FASES.md`. CI + plantilla de PR en `.github/`.
   `/rutas`,`/creditos`); SW `navigateFallback`; `scope`; `start_url` con `base`; **HTTPS** (PWA);
   `404.html`→`index.html`. **No precachear vídeo/API.** *(No se ha desplegado; no se afirma.)* 
 
+# Q-Conect
